@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-5-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco5",
+  "ontologySha256": "6cc9f459d0d1557f0746aa8816e103cb8155b1c9d3028879cff02b9fef4d6cde",
+  "ontologyMetadataSha256": "59a6bb3e7263a6d1e51aefd52f6778e0179aba66f4eb880d2ec24a109605273b",
+  "sdkTreeSha256": "af7a5e3691f68f1b84432286b84299a1129b7dabce5a5a32e6b3af2bb6ed3056",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "5eb7d10f18ba57f43b8471af036b46dcbff294be5fb3e12ecd0e35273cd0916f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "48b397c49a755104e8b8a04af217e05fe505e84aec5dbce236eb53121918de73"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "92d1b5e8fbf0fded8eeb279faafee1c7fac6ad8e22e1a683df5c6d29d98733f3"
+    },
+    {
+      "path": "sdk/ontology/actions/activateDeliveryCase.ts",
+      "sha256": "2e2a122e23822348772672a74cd82fd5a2e460da458dca2875a2d7d725241a53"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernanceEntry.ts",
+      "sha256": "c1381077f171cf6fa6e416272756b9ee681b0a0101d95ddd0a5db15ecb117859"
+    },
+    {
+      "path": "sdk/ontology/actions/enrollWorkforceMember.ts",
+      "sha256": "dc6c2fdc24a182b3adfb817012c9f7e7cad0821050daa45aa99ca4d77a0c532b"
+    },
+    {
+      "path": "sdk/ontology/actions/openServiceEngagement.ts",
+      "sha256": "99b07b2d26ec38a2c37d1b0e28cc9ebeb31975fa3f1099e552e0d5113aebd310"
+    },
+    {
+      "path": "sdk/ontology/actions/reconcileSalesTransaction.ts",
+      "sha256": "15f64f09e2ccfd0d1e793025eb8d75a6f18c981d1a04dc4619b40bbd1b7bdcfe"
+    },
+    {
+      "path": "sdk/ontology/actions/registerServiceOccupation.ts",
+      "sha256": "184b8d92f1a65d74d150fb4241f4f7ed26a450ff984495c1b590e2f063085a46"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "26fdd1bc4074375e16ff93b774712f139a31e9aa3b38858ab57cbaec860b6caa"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8b33e54eebcaa7ffed8ae0566f5622fcb2da2ba6f8016a59b17e6d48ff63ee81"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceAuditEntry.ts",
+      "sha256": "7bd5ca542175a5b18c3a8dd54572e7124009d80f19c6622eb28acb1933af2763"
+    },
+    {
+      "path": "sdk/ontology/objects/SalesTransaction.ts",
+      "sha256": "157e8b4cf46d01bd498e66e0c1f425af7c7710f2bdbaa0c3d70e7fa49e9add28"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceDeliveryCase.ts",
+      "sha256": "425420f5615ca55d2001e2b3c44cab7def5b40f7189602333e1a46f6270722a5"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceEngagement.ts",
+      "sha256": "605ebb521bc5caa7897c66afb86b6909517bd93c1089994456a2ab861d047493"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceOccupationProfile.ts",
+      "sha256": "a20cfec11148b276908515d0b861da24cb68dc1603cd4567734d8791149d5e09"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkforceMember.ts",
+      "sha256": "c6102dc6f51fd002e367f55246f2dc537b53dc38a2427e9ef9636da288a44205"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

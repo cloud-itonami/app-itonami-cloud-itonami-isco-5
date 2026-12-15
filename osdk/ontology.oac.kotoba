@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-5
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.isco5servicessales.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-5")
+  (:iri-base "https://itonami.cloud/ns/isco5-services-sales#")
+
+  (class :isco5-services-sales/ServiceOccupationProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:isco5-services-sales/DomainGovernedArtifact])
+    (:primary-key :isco5-services-sales/entityId)
+    (:required [:isco5-services-sales/entityId :isco5-services-sales/iscoCode :isco5-services-sales/occupationTitle :isco5-services-sales/occupationTitleJa :isco5-services-sales/skillLevel :isco5-services-sales/wageBandMin :isco5-services-sales/wageBandMax])
+    (:invariant "iscoCode must match the pattern ^5[0-9]{3}$ and be present in the ILO ISCO-08 taxonomy; wageBandMin must be less than or equal to wageBandMa")
+    (:meaning "Taxonomy anchor — defines the authoritative ISCO-08 occupation record within major group 5"))
+
+  (class :isco5-services-sales/ServiceEngagement
+    (:extends [:kotoba/Resource])
+    (:implements [:isco5-services-sales/DomainGovernedArtifact])
+    (:primary-key :isco5-services-sales/entityId)
+    (:required [:isco5-services-sales/entityId :isco5-services-sales/engagementId :isco5-services-sales/serviceType :isco5-services-sales/status :isco5-services-sales/startedAt :isco5-services-sales/endedAt :isco5-services-sales/complianceScore])
+    (:invariant "status must transition only through the state machine: scheduled → active → completed | cancelled; endedAt must be null when status is sched")
+    (:meaning "Operational unit — tracks the lifecycle of a single service delivery event"))
+
+  (class :isco5-services-sales/SalesTransaction
+    (:extends [:kotoba/Resource])
+    (:implements [:isco5-services-sales/DomainGovernedArtifact])
+    (:primary-key :isco5-services-sales/entityId)
+    (:required [:isco5-services-sales/entityId :isco5-services-sales/transactionId :isco5-services-sales/itemDescription :isco5-services-sales/quantity :isco5-services-sales/unitPrice :isco5-services-sales/totalAmount :isco5-services-sales/paymentMethod])
+    (:invariant "totalAmount must equal quantity × unitPrice (within floating-point tolerance of 0.01); reconciled must be false until the reconcile-sales-tr")
+    (:meaning "Financial record — captures monetary exchange within a service engagement"))
+
+  (class :isco5-services-sales/WorkforceMember
+    (:extends [:kotoba/Resource])
+    (:implements [:isco5-services-sales/DomainGovernedArtifact])
+    (:primary-key :isco5-services-sales/entityId)
+    (:required [:isco5-services-sales/entityId :isco5-services-sales/workerId :isco5-services-sales/displayName :isco5-services-sales/primaryOccupationCode :isco5-services-sales/certifications :isco5-services-sales/activeStatus :isco5-services-sales/hiredAt])
+    (:invariant "workerId must be globally unique; primaryOccupationCode must reference an existing ServiceOccupationProfile; activeStatus must be true for a")
+    (:meaning "Identity anchor — represents a human worker within the fleet with verifiable credentials"))
+
+  (class :isco5-services-sales/GovernanceAuditEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:isco5-services-sales/DomainGovernedArtifact])
+    (:primary-key :isco5-services-sales/entityId)
+    (:required [:isco5-services-sales/entityId :isco5-services-sales/auditId :isco5-services-sales/actionType :isco5-services-sales/actorId :isco5-services-sales/decisionRationale :isco5-services-sales/policyVersion :isco5-services-sales/immutable])
+    (:invariant "immutable must be true once recorded; recordedAt must be monotonically non-decreasing across entries; actorId must correspond to a valid wor")
+    (:meaning "Immutable ledger — append-only record of governance decisions ensuring traceability"))
+
+  (class :isco5-services-sales/ServiceDeliveryCase
+    (:extends [:kotoba/Resource])
+    (:implements [:isco5-services-sales/DomainGovernedArtifact])
+    (:primary-key :isco5-services-sales/entityId)
+    (:required [:isco5-services-sales/entityId :isco5-services-sales/caseId :isco5-services-sales/caseName :isco5-services-sales/workflowDefinition :isco5-services-sales/dmnDecisionTable :isco5-services-sales/roboticsEnabled :isco5-services-sales/status])
+    (:invariant "status must transition only through: draft → active → paused → active → completed; roboticsEnabled must be true only if the blueprint declar")
+    (:meaning "Orchestration container — groups related engagements and transactions under a governed workflow"))
+
+  (relation :isco5-services-sales/occupationalAssignment
+    (:from :isco5-services-sales/WorkforceMember)
+    (:to :isco5-services-sales/ServiceOccupationProfile)
+    (:foreign-key :isco5-services-sales/entityId))
+
+  (relation :isco5-services-sales/engagementWorker
+    (:from :isco5-services-sales/ServiceEngagement)
+    (:to :isco5-services-sales/WorkforceMember)
+    (:foreign-key :isco5-services-sales/entityId))
+
+  (relation :isco5-services-sales/transactionEngagement
+    (:from :isco5-services-sales/SalesTransaction)
+    (:to :isco5-services-sales/ServiceEngagement)
+    (:foreign-key :isco5-services-sales/entityId))
+
+  (relation :isco5-services-sales/auditGovernance
+    (:from :isco5-services-sales/GovernanceAuditEntry)
+    (:to :isco5-services-sales/ServiceDeliveryCase)
+    (:foreign-key :isco5-services-sales/entityId))
+
+  (relation :isco5-services-sales/caseOccupation
+    (:from :isco5-services-sales/ServiceDeliveryCase)
+    (:to :isco5-services-sales/ServiceOccupationProfile)
+    (:foreign-key :isco5-services-sales/entityId))
+
+  (action :isco5-services-sales/register-service-occupation
+    (:target :isco5-services-sales/ServiceOccupationProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a new ISCO-08 occupation profile within major group 5, validating the code against the official ILO taxonomy."))
+
+  (action :isco5-services-sales/open-service-engagement
+    (:target :isco5-services-sales/ServiceEngagement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a new service engagement, assigning a worker and linking it to the relevant delivery case."))
+
+  (action :isco5-services-sales/reconcile-sales-transaction
+    (:target :isco5-services-sales/SalesTransaction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a sales transaction as reconciled against the audit ledger, triggering compliance verification."))
+
+  (action :isco5-services-sales/approve-governance-entry
+    (:target :isco5-services-sales/GovernanceAuditEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a pending governance audit entry, making it immutable and appending it to the append-only ledger."))
+
+  (action :isco5-services-sales/activate-delivery-case
+    (:target :isco5-services-sales/ServiceDeliveryCase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a draft delivery case to active status, enabling BPMN workflow execution and DMN decision routing."))
+
+  (action :isco5-services-sales/enroll-workforce-member
+    (:target :isco5-services-sales/WorkforceMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enroll a new worker into the fleet with identity verification, qualification checks, and initial occupation assignment."))
+
+)
