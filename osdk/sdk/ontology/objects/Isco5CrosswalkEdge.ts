@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceDeliveryCase } from './ServiceDeliveryCase.js';
+import type { Isco5ConceptNode } from './Isco5ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernanceAuditEntry {
+export namespace Isco5CrosswalkEdge {
   export type PropertyKeys =
-    | 'actionType'
-    | 'actorId'
-    | 'auditId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionRationale'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'immutable'
-    | 'policyVersion'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditEntries: ServiceDeliveryCase.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco5ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActionType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actionType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly actorId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AuditId'
-     */
-    readonly auditId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,21 +58,15 @@ export namespace GovernanceAuditEntry {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionRationale'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decisionRationale: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -93,15 +82,33 @@ export namespace GovernanceAuditEntry {
     /**
      *   property status: active
      *
-     *   display name: 'Immutable'
+     *   display name: 'MappingRelation'
      */
-    readonly immutable: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace GovernanceAuditEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernanceAuditEntry, GovernanceAuditEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5CrosswalkEdge, Isco5CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceAuditEntry.Props = keyof GovernanceAuditEntry.Props,
-  > = $Osdk.Instance<GovernanceAuditEntry, OPTIONS, K>;
+    K extends keyof Isco5CrosswalkEdge.Props = keyof Isco5CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco5CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceAuditEntry.Props = keyof GovernanceAuditEntry.Props,
+    K extends keyof Isco5CrosswalkEdge.Props = keyof Isco5CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernanceAuditEntry extends $ObjectTypeDefinition {
+export interface Isco5CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernanceAuditEntry';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco5CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernanceAuditEntry.ObjectSet;
-    props: GovernanceAuditEntry.Props;
-    linksType: GovernanceAuditEntry.Links;
-    strictProps: GovernanceAuditEntry.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'GovernanceAuditEntry';
-    description: 'An immutable audit ledger entry recording a governance decision, policy change, or compliance event within the ISCO-5 domain.';
-    displayName: 'Governance Audit Entry';
+    objectSet: Isco5CrosswalkEdge.ObjectSet;
+    props: Isco5CrosswalkEdge.Props;
+    linksType: Isco5CrosswalkEdge.Links;
+    strictProps: Isco5CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco5CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-5 concepts to external registries.';
+    displayName: 'ISCO-5 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +160,30 @@ export interface GovernanceAuditEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<ServiceDeliveryCase, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco5ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActionType'
+       *   display name: 'CanonicalTargetId'
        */
-      actionType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'ConceptNodeId'
        */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AuditId'
-       */
-      auditId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,21 +193,15 @@ export interface GovernanceAuditEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionRationale'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decisionRationale: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +217,33 @@ export interface GovernanceAuditEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Immutable'
+       *   display name: 'MappingRelation'
        */
-      immutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      policyVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface GovernanceAuditEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernanceAuditEntry';
+    rid: 'ri.Isco5CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernanceAuditEntry = {
+export const Isco5CrosswalkEdge = {
   type: 'object',
-  apiName: 'GovernanceAuditEntry',
+  apiName: 'Isco5CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernanceAuditEntry',
+    rid: 'ri.Isco5CrosswalkEdge',
   },
-} satisfies GovernanceAuditEntry & { internalDoNotUseMetadata: { rid: string } } as GovernanceAuditEntry;
+} satisfies Isco5CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco5CrosswalkEdge;

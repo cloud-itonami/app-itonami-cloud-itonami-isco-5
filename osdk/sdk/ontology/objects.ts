@@ -1,6 +1,6 @@
-export { GovernanceAuditEntry } from './objects/GovernanceAuditEntry.js';
-export { SalesTransaction } from './objects/SalesTransaction.js';
-export { ServiceDeliveryCase } from './objects/ServiceDeliveryCase.js';
-export { ServiceEngagement } from './objects/ServiceEngagement.js';
-export { ServiceOccupationProfile } from './objects/ServiceOccupationProfile.js';
-export { WorkforceMember } from './objects/WorkforceMember.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco5ConceptNode } from './objects/Isco5ConceptNode.js';
+export { Isco5CrosswalkEdge } from './objects/Isco5CrosswalkEdge.js';
+export { Isco5Receipt } from './objects/Isco5Receipt.js';
+export { Isco5SchemeEntry } from './objects/Isco5SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
