@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorkforceMember } from './WorkforceMember.js';
-import type { SalesTransaction } from './SalesTransaction.js';
+import type { Isco5SchemeEntry } from './Isco5SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceEngagement {
+export namespace Isco5Receipt {
   export type PropertyKeys =
-    | 'complianceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'endedAt'
-    | 'engagementId'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'serviceType'
-    | 'startedAt'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly engagement: $SingleLinkAccessor<SalesTransaction>;
-    readonly engagements: WorkforceMember.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco5SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,24 +58,6 @@ export namespace ServiceEngagement {
     /**
      *   property status: active
      *
-     *   display name: 'EndedAt'
-     */
-    readonly endedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EngagementId'
-     */
-    readonly engagementId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -89,21 +70,39 @@ export namespace ServiceEngagement {
     /**
      *   property status: active
      *
-     *   display name: 'ServiceType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly serviceType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace ServiceEngagement {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceEngagement, ServiceEngagement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5Receipt, Isco5Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceEngagement.Props = keyof ServiceEngagement.Props,
-  > = $Osdk.Instance<ServiceEngagement, OPTIONS, K>;
+    K extends keyof Isco5Receipt.Props = keyof Isco5Receipt.Props,
+  > = $Osdk.Instance<Isco5Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceEngagement.Props = keyof ServiceEngagement.Props,
+    K extends keyof Isco5Receipt.Props = keyof Isco5Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceEngagement extends $ObjectTypeDefinition {
+export interface Isco5Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceEngagement';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco5Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceEngagement.ObjectSet;
-    props: ServiceEngagement.Props;
-    linksType: ServiceEngagement.Links;
-    strictProps: ServiceEngagement.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ServiceEngagement';
-    description: 'A record of a service delivery engagement linking a worker to a customer-facing service event, tracking status, duration, and compliance.';
-    displayName: 'Service Engagement';
+    objectSet: Isco5Receipt.ObjectSet;
+    props: Isco5Receipt.Props;
+    linksType: Isco5Receipt.Links;
+    strictProps: Isco5Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco5Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-5.';
+    displayName: 'ISCO-5 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface ServiceEngagement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      engagement: $ObjectMetadata.Link<SalesTransaction, false>;
-      engagements: $ObjectMetadata.Link<WorkforceMember, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco5SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,24 +193,6 @@ export interface ServiceEngagement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EndedAt'
-       */
-      endedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EngagementId'
-       */
-      engagementId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -219,21 +205,39 @@ export interface ServiceEngagement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ServiceType'
+       *   display name: 'OntologyVerificationState'
        */
-      serviceType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'ReceiptId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface ServiceEngagement extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceEngagement';
+    rid: 'ri.Isco5Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceEngagement = {
+export const Isco5Receipt = {
   type: 'object',
-  apiName: 'ServiceEngagement',
+  apiName: 'Isco5Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceEngagement',
+    rid: 'ri.Isco5Receipt',
   },
-} satisfies ServiceEngagement & { internalDoNotUseMetadata: { rid: string } } as ServiceEngagement;
+} satisfies Isco5Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco5Receipt;
